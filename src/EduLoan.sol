@@ -186,6 +186,18 @@ contract EduLoan {
     return loanCounter;
   }
 
+  function getApprovalTime(uint256 _loanId) external view loanExists(_loanId) returns (uint256) {
+    Loan memory loan = loans[_loanId];
+    require(loan.status != LoanStatus.Pending, "Loan not yet approved!");
+    return loan.approvalTime;
+  }
+
+  function getDeadline(uint256 _loanId) external view loanExists(_loanId) returns (uint256) {
+    Loan memory loan = loans[_loanId];
+    require(loan.status != LoanStatus.Pending && loan.status != LoanStatus.Approved, "Loan not yet disbursed!");
+    return loan.deadline;
+  }
+
   // Admin Functions
   function depositFunds() public payable onlyAdmin {
     require(msg.value > 0, "Deposit harus lebih dari 0!");

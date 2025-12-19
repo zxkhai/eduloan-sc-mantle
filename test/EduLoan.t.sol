@@ -297,6 +297,7 @@ contract EduLoanTest is Test {
     }
 
     // ============================================
+    // ============================================
     // VIEW FUNCTIONS TESTS
     // ============================================
 
@@ -315,5 +316,49 @@ contract EduLoanTest is Test {
         eduLoan.makePayment{value: 0.5 ether}(1);
 
         assertEq(eduLoan.getRemainingAmount(1), loan.totalAmount - 0.5 ether);
+    }
+
+    function test_GetApprovalTime() public {
+        vm.prank(alice);
+        eduLoan.applyLoan(LOAN_AMOUNT, LOAN_PURPOSE);
+
+        // Should revert - loan is still pending
+        vm.expectRevert("Loan not yet approved!");
+        eduLoan.getApprovalTime(1);
+
+        // Approve the loan
+        uint256 approvalBlockTime = block.timestamp;
+        eduLoan.approveLoan(1);
+
+        // Should now return valid timestamp
+        uint256 approvalTime = eduLoan.getApprovalTime(1);
+        assertEq(approvalTime, approvalBlockTime);
+    }
+
+    function test_GetDeadline() public {
+        _setupActiveLoan();
+
+        // Should return valid deadline after disbursement
+        uint256 deadline = eduLoan.getDeadline(1);
+        assertEq(deadline, block.timestamp + 365 days);
+    }
+
+    function test_RevertWhen_GetDeadlineNotDisbursed() public {
+        vm.prank(alice);
+        eduLoan.applyLoan(LOAN_AMOUNT, LOAN_PURPOSE);
+        eduLoan.approveLoan(1);
+
+        // Should revert - loan not yet disbursed (still in Approved status)
+        vm.expectRevert("Loan not yet disbursed!");
+        eduLoan.getDeadline(1);
+    }
+
+    function test_RevertWhen_GetDeadlinePending() public {
+        vm.prank(alice);
+        eduLoan.applyLoan(LOAN_AMOUNT, LOAN_PURPOSE);
+
+        // Should revert - loan is in Pending status
+        vm.expectRevert("Loan not yet disbursed!");
+        eduLoan.getDeadline(1);
     }
 }
