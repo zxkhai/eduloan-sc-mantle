@@ -178,11 +178,11 @@ contract EduLoan {
     }
   }
 
-  function getContractBalance() public view onlyAdmin returns (uint256) {
+  function getContractBalance() external view returns (uint256) {
     return address(this).balance;
   }
 
-  function getTotalLoans() public view onlyAdmin returns (uint256) {
+  function getTotalLoans() external view returns (uint256) {
     return loanCounter;
   }
 
@@ -209,4 +209,4 @@ contract EduLoan {
   receive() external payable {
     emit FundsDeposited(msg.sender, msg.value);
   }
-} 
+}
