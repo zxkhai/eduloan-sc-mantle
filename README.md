@@ -324,8 +324,8 @@ mantle_sepolia = "https://rpc.sepolia.mantle.xyz"
 ### Deployed Contract
 
 **Network**: Mantle Sepolia Testnet
-**Contract Address**: `0x8560E47488C92aE356d22a216DBB58FddbBa000A`
-**Block Explorer**: [View on Explorer](https://explorer.sepolia.mantle.xyz/address/0x8560E47488C92aE356d22a216DBB58FddbBa000A)
+**Contract Address**: `0x0b16fAEab87279BA9ecF7f6530172c8c3eb4d653`
+**Block Explorer**: [View on Explorer](https://explorer.sepolia.mantle.xyz/address/0x0b16fAEab87279BA9ecF7f6530172c8c3eb4d653)
 
 ### Environment Setup
 
@@ -339,15 +339,15 @@ MANTLE_SEPOLIA_RPC=https://rpc.sepolia.mantle.xyz
 
 ```bash
 # Check admin
-cast call 0x8560E47488C92aE356d22a216DBB58FddbBa000A "admin()" \
+cast call 0x0b16fAEab87279BA9ecF7f6530172c8c3eb4d653 "admin()" \
   --rpc-url https://rpc.sepolia.mantle.xyz
 
 # Check contract balance
-cast call 0x8560E47488C92aE356d22a216DBB58FddbBa000A "getContractBalance()" \
+cast call 0x0b16fAEab87279BA9ecF7f6530172c8c3eb4d653 "getContractBalance()" \
   --rpc-url https://rpc.sepolia.mantle.xyz
 
 # Get total loans
-cast call 0x8560E47488C92aE356d22a216DBB58FddbBa000A "getTotalLoans()" \
+cast call 0x0b16fAEab87279BA9ecF7f6530172c8c3eb4d653 "getTotalLoans()" \
   --rpc-url https://rpc.sepolia.mantle.xyz
 ```
 
@@ -355,24 +355,24 @@ cast call 0x8560E47488C92aE356d22a216DBB58FddbBa000A "getTotalLoans()" \
 
 ```bash
 # Deposit funds
-cast send 0x8560E47488C92aE356d22a216DBB58FddbBa000A "depositFunds()" \
+cast send 0x0b16fAEab87279BA9ecF7f6530172c8c3eb4d653 "depositFunds()" \
   --value 10ether \
   --private-key $PRIVATE_KEY \
   --rpc-url https://rpc.sepolia.mantle.xyz
 
 # Apply for loan (from borrower account)
-cast send 0x8560E47488C92aE356d22a216DBB58FddbBa000A "applyLoan(uint256,string)" \
+cast send 0x0b16fAEab87279BA9ecF7f6530172c8c3eb4d653 "applyLoan(uint256,string)" \
   1000000000000000000 "SPP Semester 5" \
   --private-key $BORROWER_PRIVATE_KEY \
   --rpc-url https://rpc.sepolia.mantle.xyz
 
 # Approve loan (from admin account)
-cast send 0x8560E47488C92aE356d22a216DBB58FddbBa000A "approveLoan(uint256)" 1 \
+cast send 0x0b16fAEab87279BA9ecF7f6530172c8c3eb4d653 "approveLoan(uint256)" 1 \
   --private-key $PRIVATE_KEY \
   --rpc-url https://rpc.sepolia.mantle.xyz
 
 # Disburse loan
-cast send 0x8560E47488C92aE356d22a216DBB58FddbBa000A "disburseLoan(uint256)" 1 \
+cast send 0x0b16fAEab87279BA9ecF7f6530172c8c3eb4d653 "disburseLoan(uint256)" 1 \
   --private-key $PRIVATE_KEY \
   --rpc-url https://rpc.sepolia.mantle.xyz
 ```
